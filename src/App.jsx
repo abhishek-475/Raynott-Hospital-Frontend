@@ -5,6 +5,8 @@ import './index.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ProtectedRoute from './components/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
+
 import Home from './pages/Home';
 import About from './pages/About';
 import Services from './pages/Services';
@@ -14,11 +16,13 @@ import Contact from './pages/Contact';
 import Login from './pages/Login';
 import AdminDashboard from './pages/AdminDashboard';
 import PatientDashboard from './pages/PatientDashboard';
+import DoctorProfile from './pages/DoctorProfile';
 
 function App() {
   return (
     <Router>
       <div className="App min-h-screen flex flex-col bg-gray-50">
+        <ScrollToTop />
         {/* Toast Container */}
         <Toaster
           position="top-right"
@@ -44,7 +48,7 @@ function App() {
             },
           }}
         />
-        
+
         <Navbar />
         <main className="flex-grow">
           <Routes>
@@ -52,11 +56,12 @@ function App() {
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />
             <Route path="/doctors" element={<Doctors />} />
+            <Route path="/doctors/:id" element={<DoctorProfile />} />
             <Route path="/appointment" element={<Appointment />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/login" element={<Login />} />
             <Route path="/auth" element={<Login />} />
-            
+
             {/* Protected Routes */}
             <Route
               path="/admin/*"
@@ -82,7 +87,7 @@ function App() {
                 </ProtectedRoute>
               }
             />
-            
+
             {/* Redirect unknown routes to home */}
             <Route path="*" element={<Home />} />
           </Routes>

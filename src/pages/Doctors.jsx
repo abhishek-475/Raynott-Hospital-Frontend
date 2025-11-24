@@ -87,9 +87,11 @@ const Doctors = () => {
     });
   };
 
-  const handleViewProfile = (doctor) => {
-    navigate(`/doctors/${doctor._id}`, { state: { doctor } });
-  };
+const handleViewProfile = (doctor) => {
+  navigate(`/doctors/${doctor._id}`, { 
+    state: { doctor }  // Make sure doctor data is passed
+  });
+};
 
   const departments = [
     'All',
